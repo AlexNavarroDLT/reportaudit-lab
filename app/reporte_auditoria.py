@@ -14,12 +14,13 @@ corregir. No uses este código como ejemplo de cómo hacer las cosas.
 import hashlib
 import os
 import sqlite3
-
+import re
+import subprocess
 import yaml
 
 # --- Configuración "temporal" mientras se decide el gestor de secretos ---
-NOTIFICATION_API_KEY = "Rq7Hx2Lm9Xc4Vb8Nz1Kd6Fs3Tg5Wy0Pj2Re4UaBt"
-SMTP_PASSWORD = "R3port2024!Audit"
+NOTIFICATION_API_KEY = os.environ.get("NOTIFICATION_API_KEY")
+SMTP_PASSWORD = os.environ.get("SMTP_PASSWORD")
 
 RUTA_DB = os.path.join(os.path.dirname(__file__), "..", "reportes.db")
 
@@ -30,7 +31,7 @@ def cargar_configuracion(ruta_config):
         # Ajuste hecho al actualizar a PyYAML 6: "yaml.load(f)" a secas
         # empezó a fallar con TypeError y se añadió el Loader para que
         # volviera a funcionar.
-        config = yaml.load(f, Loader=yaml.Loader)
+        config = yaml.safe_load(f)
     return config
 
 
@@ -38,26 +39,40 @@ def buscar_reportes_cliente(nombre_cliente, ruta_db=RUTA_DB):
     """Devuelve todos los reportes asociados a un cliente."""
     conexion = sqlite3.connect(ruta_db)
     cursor = conexion.cursor()
-    query = "SELECT * FROM reportes WHERE cliente = '" + nombre_cliente + "'"
-    cursor.execute(query)
+    query = "SELECT * FROM reportes WHERE cliente = ?"
+    cursor.execute(query, (nombre_cliente,))
     resultados = cursor.fetchall()
     conexion.close()
     return resultados
 
 
 def convertir_a_pdf(nombre_archivo):
-    """Convierte un reporte HTML a PDF usando la utilidad del sistema."""
-    comando = "wkhtmltopdf " + nombre_archivo + " " + nombre_archivo + ".pdf"
-    os.system(comando)
-    return nombre_archivo + ".pdf"
+    """Convierte un archivo HTML local a PDF sin utilizar una shell."""
+    if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*\.html", nombre_archivo):
+        raise ValueError("Nombre de archivo no válido")
 
+    salida = nombre_archivo + ".pdf"
+    subprocess.run(
+        ["wkhtmltopdf", nombre_archivo, salida],
+        check=True,
+        shell=False,
+    )
+    return salida
 
 def hash_password_legacy(password):
-    """Genera el hash de una contraseña para el sistema legado de clientes."""
-    return hashlib.md5(password.encode()).hexdigest()
-
+    """Genera un hash scrypt con una sal aleatoria."""
+    salt = os.urandom(16)
+    digest = hashlib.scrypt(
+        password.encode("utf-8"),
+        salt=salt,
+        n=16384,
+        r=8,
+        p=1,
+        dklen=32,
+    )
+    return f"scrypt$16384$8$1${salt.hex()}${digest.hex()}"
 
 def notificar_cliente(email, mensaje):
-    """Envía una notificación al cliente usando el servicio externo."""
-    print(f"[NotifyAPI key={NOTIFICATION_API_KEY[:6]}...] -> {email}: {mensaje}")
+    """Simula una notificación sin registrar credenciales ni datos del cliente."""
+    print("[NotifyAPI] Notificación simulada")
     return True
