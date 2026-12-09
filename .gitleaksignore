@@ -1,0 +1,5 @@
+# Exact occurrences of the fictional credentials supplied with the teaching exercise.
+# They were removed from the current source in PR #8. No live provider revocation is claimed.
+# Real credentials would require revocation before adding a historical baseline.
+dac7009241261ec4567a7e0f0a77274aab665981:app/reporte_auditoria.py:reportaudit-hardcoded-credential:21
+dac7009241261ec4567a7e0f0a77274aab665981:app/reporte_auditoria.py:reportaudit-hardcoded-credential:22
