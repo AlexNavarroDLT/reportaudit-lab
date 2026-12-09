@@ -14,7 +14,7 @@ corregir. No uses este código como ejemplo de cómo hacer las cosas.
 import hashlib
 import os
 import sqlite3
-import string
+import re
 import subprocess
 import yaml
 
@@ -45,14 +45,10 @@ def buscar_reportes_cliente(nombre_cliente, ruta_db=RUTA_DB):
 
 def convertir_a_pdf(nombre_archivo):
     """Convierte un archivo HTML local a PDF sin utilizar una shell."""
-    alfanumericos = string.ascii_letters + string.digits
-    permitidos = alfanumericos + "_.-"
-    if (
-        not 6 <= len(nombre_archivo) <= 200
-        or not nombre_archivo.endswith(".html")
-        or nombre_archivo[0] not in alfanumericos
-        or any(caracter not in permitidos for caracter in nombre_archivo)
-    ):
+    # Limitar tanto la entrada como la repetición evita trabajo no acotado.
+    if len(nombre_archivo) > 200 or re.fullmatch(
+        r"[A-Za-z0-9][A-Za-z0-9_.-]{0,194}\.html", nombre_archivo
+    ) is None:
         raise ValueError("Nombre de archivo no válido")
 
     salida = nombre_archivo + ".pdf"
