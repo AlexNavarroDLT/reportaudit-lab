@@ -14,11 +14,11 @@ corregir. No uses este código como ejemplo de cómo hacer las cosas.
 import hashlib
 import os
 import sqlite3
-import re
+import string
 import subprocess
 import yaml
 
-# --- Configuración "temporal" mientras se decide el gestor de secretos ---
+# Credenciales externas al código, proporcionadas por el entorno.
 NOTIFICATION_API_KEY = os.environ.get("NOTIFICATION_API_KEY")
 SMTP_PASSWORD = os.environ.get("SMTP_PASSWORD")
 
@@ -28,9 +28,6 @@ RUTA_DB = os.path.join(os.path.dirname(__file__), "..", "reportes.db")
 def cargar_configuracion(ruta_config):
     """Carga la configuración del servicio desde un archivo YAML."""
     with open(ruta_config, "r", encoding="utf-8") as f:
-        # Ajuste hecho al actualizar a PyYAML 6: "yaml.load(f)" a secas
-        # empezó a fallar con TypeError y se añadió el Loader para que
-        # volviera a funcionar.
         config = yaml.safe_load(f)
     return config
 
@@ -48,7 +45,14 @@ def buscar_reportes_cliente(nombre_cliente, ruta_db=RUTA_DB):
 
 def convertir_a_pdf(nombre_archivo):
     """Convierte un archivo HTML local a PDF sin utilizar una shell."""
-    if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*\.html", nombre_archivo):
+    alfanumericos = string.ascii_letters + string.digits
+    permitidos = alfanumericos + "_.-"
+    if (
+        not 6 <= len(nombre_archivo) <= 200
+        or not nombre_archivo.endswith(".html")
+        or nombre_archivo[0] not in alfanumericos
+        or any(caracter not in permitidos for caracter in nombre_archivo)
+    ):
         raise ValueError("Nombre de archivo no válido")
 
     salida = nombre_archivo + ".pdf"

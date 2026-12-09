@@ -1,0 +1,2 @@
+# Herramienta de cobertura; las pruebas usan unittest de Python.
+coverage==7.18.0
