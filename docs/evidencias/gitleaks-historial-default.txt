@@ -1,0 +1,18 @@
+Finding:     NOTIFICATION_API_KEY = [REDACTED]
+Secret:      REDACTED
+RuleID:      generic-api-key
+Entropy:     5.171928
+File:        app/reporte_auditoria.py
+Line:        21
+Commit:      dac7009241261ec4567a7e0f0a77274aab665981
+Author:      Alex Navarro
+Email:       anavarrodelatorre@alu.ucam.edu
+Date:        2026-11-26T18:54:34Z
+Fingerprint: dac7009241261ec4567a7e0f0a77274aab665981:app/reporte_auditoria.py:generic-api-key:21
+Link:        https://github.com/AlexNavarroDLT/reportaudit-lab/blob/dac7009241261ec4567a7e0f0a77274aab665981/app/reporte_auditoria.py#L21
+
+11:53PM INF 9 commits scanned.
+11:53PM INF scanned ~63148 bytes (63.15 KB) in 561ms
+11:53PM WRN leaks found: 1
+
+Exit code: 1

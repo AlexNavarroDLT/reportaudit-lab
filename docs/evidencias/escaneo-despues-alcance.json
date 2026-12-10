@@ -1,0 +1,8 @@
+{
+  "commit": "ad74a15af25e425b400d67e8f5038feb24f059fb",
+  "scope": "Tracked files from origin/main archived to a clean temporary directory; application and test manifests included, no venv or downloaded tools.",
+  "components": 17,
+  "grype_matches": 0,
+  "trivy_vulnerabilities": 0,
+  "trivy_secrets": 0
+}
