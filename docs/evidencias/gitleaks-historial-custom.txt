@@ -1,0 +1,31 @@
+Finding:     NOTIFICATION_API_KEY = [REDACTED]
+Secret:      REDACTED
+RuleID:      reportaudit-hardcoded-credential
+Entropy:     5.171928
+File:        app/reporte_auditoria.py
+Line:        21
+Commit:      dac7009241261ec4567a7e0f0a77274aab665981
+Author:      Alex Navarro
+Email:       anavarrodelatorre@alu.ucam.edu
+Date:        2026-11-26T18:54:34Z
+Fingerprint: dac7009241261ec4567a7e0f0a77274aab665981:app/reporte_auditoria.py:reportaudit-hardcoded-credential:21
+Link:        https://github.com/AlexNavarroDLT/reportaudit-lab/blob/dac7009241261ec4567a7e0f0a77274aab665981/app/reporte_auditoria.py#L21
+
+Finding:     SMTP_PASSWORD = [REDACTED]
+Secret:      REDACTED
+RuleID:      reportaudit-hardcoded-credential
+Entropy:     3.750000
+File:        app/reporte_auditoria.py
+Line:        22
+Commit:      dac7009241261ec4567a7e0f0a77274aab665981
+Author:      Alex Navarro
+Email:       anavarrodelatorre@alu.ucam.edu
+Date:        2026-11-26T18:54:34Z
+Fingerprint: dac7009241261ec4567a7e0f0a77274aab665981:app/reporte_auditoria.py:reportaudit-hardcoded-credential:22
+Link:        https://github.com/AlexNavarroDLT/reportaudit-lab/blob/dac7009241261ec4567a7e0f0a77274aab665981/app/reporte_auditoria.py#L22
+
+11:53PM INF 9 commits scanned.
+11:53PM INF scanned ~63148 bytes (63.15 KB) in 553ms
+11:53PM WRN leaks found: 2
+
+Exit code: 1

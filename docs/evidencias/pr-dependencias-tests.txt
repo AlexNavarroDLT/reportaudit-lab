@@ -1,0 +1,20 @@
+test_configuracion_ordinaria (test_seguridad.ConfiguracionTests.test_configuracion_ordinaria) ... ok
+test_rechaza_etiquetas_de_objetos_python (test_seguridad.ConfiguracionTests.test_rechaza_etiquetas_de_objetos_python) ... ok
+test_busca_solo_el_cliente_solicitado (test_seguridad.ConsultaTests.test_busca_solo_el_cliente_solicitado) ... ok
+test_cliente_inexistente (test_seguridad.ConsultaTests.test_cliente_inexistente) ... ok
+test_nombre_con_apostrofo (test_seguridad.ConsultaTests.test_nombre_con_apostrofo) ... ok
+test_texto_sql_no_altera_la_consulta (test_seguridad.ConsultaTests.test_texto_sql_no_altera_la_consulta) ... ok
+test_archivo_valido_se_pasa_como_argumento_sin_shell (test_seguridad.ConversionTests.test_archivo_valido_se_pasa_como_argumento_sin_shell) ... ok
+test_no_anuncia_exito_si_falla_el_conversor (test_seguridad.ConversionTests.test_no_anuncia_exito_si_falla_el_conversor) ... ok
+test_rechaza_inyecciones_rutas_opciones_y_nombres_excesivos (test_seguridad.ConversionTests.test_rechaza_inyecciones_rutas_opciones_y_nombres_excesivos) ... ok
+test_notificacion_no_expone_datos_ni_credenciales (test_seguridad.CredencialesTests.test_notificacion_no_expone_datos_ni_credenciales) ... ok
+test_scrypt_usa_sales_distintas_y_formato_verificable (test_seguridad.CredencialesTests.test_scrypt_usa_sales_distintas_y_formato_verificable) ... ok
+test_conversion_invalida_responde_400_sin_ejecutar (test_seguridad.ServicioTests.test_conversion_invalida_responde_400_sin_ejecutar) ... ok
+test_conversion_valida_responde_con_nombre_pdf (test_seguridad.ServicioTests.test_conversion_valida_responde_con_nombre_pdf) ... ok
+test_descripcion_servicio (test_seguridad.ServicioTests.test_descripcion_servicio) ... ok
+test_reportes_devuelve_json (test_seguridad.ServicioTests.test_reportes_devuelve_json) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.507s
+
+OK

@@ -1,0 +1,86 @@
+{
+  "total": 1,
+  "p": 1,
+  "ps": 100,
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 100,
+    "total": 1
+  },
+  "effortTotal": 5,
+  "debtTotal": 5,
+  "issues": [
+    {
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "AlexNavarroDLT_reportaudit-lab:app/servicio.py",
+      "project": "AlexNavarroDLT_reportaudit-lab",
+      "line": 25,
+      "hash": "179643042db29a9995dc460d16749c31",
+      "textRange": {
+        "startLine": 25,
+        "endLine": 25,
+        "startOffset": 6,
+        "endOffset": 21
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "assignee": "AlexNavarroDLT-xFUQR@github",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-11-26T18:54:34+0000",
+      "updateDate": "2026-12-05T18:24:12+0000",
+      "type": "VULNERABILITY",
+      "organization": "alexnavarrodlt",
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "ReportAudit",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "2f76d2b6-3f46-414f-9b18-be70d281e969",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    }
+  ],
+  "components": [
+    {
+      "organization": "alexnavarrodlt",
+      "key": "AlexNavarroDLT_reportaudit-lab:app/servicio.py",
+      "uuid": "AaJHc36CJfbagd_jvnKk",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "servicio.py",
+      "longName": "app/servicio.py",
+      "path": "app/servicio.py"
+    },
+    {
+      "organization": "alexnavarrodlt",
+      "key": "AlexNavarroDLT_reportaudit-lab",
+      "uuid": "AaIZDh3W_7toyHMY3asq",
+      "enabled": true,
+      "qualifier": "TRK",
+      "name": "ReportAudit",
+      "longName": "ReportAudit"
+    }
+  ],
+  "organizations": [
+    {
+      "key": "alexnavarrodlt",
+      "name": "AlexNavarroDLT"
+    }
+  ],
+  "facets": []
+}

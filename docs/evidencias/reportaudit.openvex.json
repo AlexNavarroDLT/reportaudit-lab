@@ -1,0 +1,22 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/AlexNavarroDLT/reportaudit-lab/vex/2026-001",
+  "author": "Alex Navarro de la Torre",
+  "timestamp": "2026-12-05T00:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2024-34069"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/werkzeug@3.0.1"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Evaluación limitada a ReportAudit ejecutado mediante python app/servicio.py. El archivo app/servicio.py llama a app.run con debug=False, por lo que el depurador de Werkzeug afectado por esta vulnerabilidad no se activa. Esta conclusión debe revisarse si se cambia el arranque o se habilita el depurador. No cubre otras vulnerabilidades de Werkzeug."
+    }
+  ]
+}

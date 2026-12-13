@@ -1,0 +1,228 @@
+[
+  {
+    "number": 4,
+    "created_at": "2026-12-05T18:24:35Z",
+    "updated_at": "2026-12-09T22:55:32Z",
+    "url": "https://api.github.com/repos/AlexNavarroDLT/reportaudit-lab/code-scanning/alerts/4",
+    "html_url": "https://github.com/AlexNavarroDLT/reportaudit-lab/security/code-scanning/4",
+    "state": "fixed",
+    "fixed_at": "2026-12-09T22:55:32Z",
+    "dismissed_by": null,
+    "dismissed_at": null,
+    "dismissed_reason": null,
+    "dismissed_comment": null,
+    "rule": {
+      "id": "py/weak-sensitive-data-hashing",
+      "severity": "warning",
+      "description": "Use of a broken or weak cryptographic hashing algorithm on sensitive data",
+      "name": "py/weak-sensitive-data-hashing",
+      "tags": [
+        "external/cwe/cwe-327",
+        "external/cwe/cwe-328",
+        "external/cwe/cwe-916",
+        "security"
+      ],
+      "full_description": "Using broken or weak cryptographic hashing algorithms can compromise security.",
+      "help": "# Use of a broken or weak cryptographic hashing algorithm on sensitive data\nUsing a broken or weak cryptographic hash function can leave data vulnerable, and should not be used in security related code.\n\nA strong cryptographic hash function should be resistant to:\n\n* pre-image attacks: if you know a hash value `h(x)`, you should not be able to easily find the input `x`.\n* collision attacks: if you know a hash value `h(x)`, you should not be able to easily find a different input `y` with the same hash value `h(x) = h(y)`.\nIn cases with a limited input space, such as for passwords, the hash function also needs to be computationally expensive to be resistant to brute-force attacks. Passwords should also have an unique salt applied before hashing, but that is not considered by this query.\n\nAs an example, both MD5 and SHA-1 are known to be vulnerable to collision attacks.\n\nSince it's OK to use a weak cryptographic hash function in a non-security context, this query only alerts when these are used to hash sensitive data (such as passwords, certificates, usernames).\n\nUse of broken or weak cryptographic algorithms that are not hashing algorithms, is handled by the `py/weak-cryptographic-algorithm` query.\n\n\n## Recommendation\nEnsure that you use a strong, modern cryptographic hash function:\n\n* such as Argon2, scrypt, bcrypt, or PBKDF2 for passwords and other data with limited input space.\n* such as SHA-2, or SHA-3 in other cases.\n\n## Example\nThe following example shows two functions for checking whether the hash of a certificate matches a known value -- to prevent tampering. The first function uses MD5 that is known to be vulnerable to collision attacks. The second function uses SHA-256 that is a strong cryptographic hashing function.\n\n\n```python\nimport hashlib\n\ndef certificate_matches_known_hash_bad(certificate, known_hash):\n    hash = hashlib.md5(certificate).hexdigest() # BAD\n    return hash == known_hash\n\ndef certificate_matches_known_hash_good(certificate, known_hash):\n    hash = hashlib.sha256(certificate).hexdigest() # GOOD\n    return hash == known_hash\n\n```\n\n## Example\nThe following example shows two functions for hashing passwords. The first function uses SHA-256 to hash passwords. Although SHA-256 is a strong cryptographic hash function, it is not suitable for password hashing since it is not computationally expensive.\n\n\n```python\nimport hashlib\n\ndef get_password_hash(password: str, salt: str):\n    return hashlib.sha256(password + salt).hexdigest() # BAD\n\n```\nThe second function uses Argon2 (through the `argon2-cffi` PyPI package), which is a strong password hashing algorithm (and includes a per-password salt by default).\n\n\n```python\nfrom argon2 import PasswordHasher\n\ndef get_initial_hash(password: str):\n    ph = PasswordHasher()\n    return ph.hash(password) # GOOD\n\ndef check_password(password: str, known_hash):\n    ph = PasswordHasher()\n    return ph.verify(known_hash, password) # GOOD\n\n```\n\n## References\n* OWASP: [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)\n* Common Weakness Enumeration: [CWE-327](https://cwe.mitre.org/data/definitions/327.html).\n* Common Weakness Enumeration: [CWE-328](https://cwe.mitre.org/data/definitions/328.html).\n* Common Weakness Enumeration: [CWE-916](https://cwe.mitre.org/data/definitions/916.html).\n",
+      "security_severity_level": "high"
+    },
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.6"
+    },
+    "most_recent_instance": {
+      "ref": "refs/heads/main",
+      "analysis_key": ".github/workflows/cadena-suministro.yml:codeql",
+      "environment": "{}",
+      "category": "/language:python",
+      "state": "fixed",
+      "commit_sha": "86d56327f3e148415edd705ed13d8270f2b9a005",
+      "message": {
+        "text": "Sensitive data (password) is used in a hashing algorithm (MD5) that is insecure for password hashing, since it is not a computationally expensive hash function."
+      },
+      "location": {
+        "path": "app/reporte_auditoria.py",
+        "start_line": 57,
+        "end_line": 57,
+        "start_column": 24,
+        "end_column": 41
+      },
+      "classifications": []
+    },
+    "instances_url": "https://api.github.com/repos/AlexNavarroDLT/reportaudit-lab/code-scanning/alerts/4/instances",
+    "dismissal_approved_by": null,
+    "assignees": [],
+    "linked_pull_requests": [],
+    "linked_issues": []
+  },
+  {
+    "number": 3,
+    "created_at": "2026-12-05T18:24:35Z",
+    "updated_at": "2026-12-09T22:55:32Z",
+    "url": "https://api.github.com/repos/AlexNavarroDLT/reportaudit-lab/code-scanning/alerts/3",
+    "html_url": "https://github.com/AlexNavarroDLT/reportaudit-lab/security/code-scanning/3",
+    "state": "fixed",
+    "fixed_at": "2026-12-09T22:55:32Z",
+    "dismissed_by": null,
+    "dismissed_at": null,
+    "dismissed_reason": null,
+    "dismissed_comment": null,
+    "rule": {
+      "id": "py/sql-injection",
+      "severity": "error",
+      "description": "SQL query built from user-controlled sources",
+      "name": "py/sql-injection",
+      "tags": [
+        "external/cwe/cwe-089",
+        "security"
+      ],
+      "full_description": "Building a SQL query from user-controlled sources is vulnerable to insertion of malicious SQL code by the user.",
+      "help": "# SQL query built from user-controlled sources\nIf a database query (such as a SQL or NoSQL query) is built from user-provided data without sufficient sanitization, a user may be able to run malicious database queries.\n\nThis also includes using the `TextClause` class in the `[SQLAlchemy](https://pypi.org/project/SQLAlchemy/)` PyPI package, which is used to represent a literal SQL fragment and is inserted directly into the final SQL when used in a query built using the ORM.\n\n\n## Recommendation\nMost database connector libraries offer a way of safely embedding untrusted data into a query by means of query parameters or prepared statements.\n\n\n## Example\nIn the following snippet, a user is fetched from the database using three different queries.\n\nIn the first case, the query string is built by directly using string formatting from a user-supplied request parameter. The parameter may include quote characters, so this code is vulnerable to a SQL injection attack.\n\nIn the second case, the user-supplied request attribute is passed to the database using query parameters. The database connector library will take care of escaping and inserting quotes as needed.\n\nIn the third case, the placeholder in the SQL string has been manually quoted. Since most databaseconnector libraries will insert their own quotes, doing so yourself will make the code vulnerable to SQL injection attacks. In this example, if `username` was `; DROP ALL TABLES -- `, the final SQL query would be `SELECT * FROM users WHERE username = ''; DROP ALL TABLES -- ''`\n\n\n```python\nfrom django.conf.urls import url\nfrom django.db import connection\n\n\ndef show_user(request, username):\n    with connection.cursor() as cursor:\n        # BAD -- Using string formatting\n        cursor.execute(\"SELECT * FROM users WHERE username = '%s'\" % username)\n        user = cursor.fetchone()\n\n        # GOOD -- Using parameters\n        cursor.execute(\"SELECT * FROM users WHERE username = %s\", username)\n        user = cursor.fetchone()\n\n        # BAD -- Manually quoting placeholder (%s)\n        cursor.execute(\"SELECT * FROM users WHERE username = '%s'\", username)\n        user = cursor.fetchone()\n\nurlpatterns = [url(r'^users/(?P<username>[^/]+)$', show_user)]\n\n```\n\n## References\n* Wikipedia: [SQL injection](https://en.wikipedia.org/wiki/SQL_injection).\n* OWASP: [SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html).\n* [SQLAlchemy documentation for TextClause](https://docs.sqlalchemy.org/en/14/core/sqlelement.html#sqlalchemy.sql.expression.text.params.text).\n* Common Weakness Enumeration: [CWE-89](https://cwe.mitre.org/data/definitions/89.html).\n",
+      "security_severity_level": "high"
+    },
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.6"
+    },
+    "most_recent_instance": {
+      "ref": "refs/heads/main",
+      "analysis_key": ".github/workflows/cadena-suministro.yml:codeql",
+      "environment": "{}",
+      "category": "/language:python",
+      "state": "fixed",
+      "commit_sha": "86d56327f3e148415edd705ed13d8270f2b9a005",
+      "message": {
+        "text": "This SQL query depends on a user-provided value."
+      },
+      "location": {
+        "path": "app/reporte_auditoria.py",
+        "start_line": 42,
+        "end_line": 42,
+        "start_column": 20,
+        "end_column": 25
+      },
+      "classifications": []
+    },
+    "instances_url": "https://api.github.com/repos/AlexNavarroDLT/reportaudit-lab/code-scanning/alerts/3/instances",
+    "dismissal_approved_by": null,
+    "assignees": [],
+    "linked_pull_requests": [],
+    "linked_issues": []
+  },
+  {
+    "number": 2,
+    "created_at": "2026-12-05T18:24:35Z",
+    "updated_at": "2026-12-09T22:55:32Z",
+    "url": "https://api.github.com/repos/AlexNavarroDLT/reportaudit-lab/code-scanning/alerts/2",
+    "html_url": "https://github.com/AlexNavarroDLT/reportaudit-lab/security/code-scanning/2",
+    "state": "fixed",
+    "fixed_at": "2026-12-09T22:55:32Z",
+    "dismissed_by": null,
+    "dismissed_at": null,
+    "dismissed_reason": null,
+    "dismissed_comment": null,
+    "rule": {
+      "id": "py/command-line-injection",
+      "severity": "error",
+      "description": "Uncontrolled command line",
+      "name": "py/command-line-injection",
+      "tags": [
+        "correctness",
+        "external/cwe/cwe-078",
+        "external/cwe/cwe-088",
+        "security"
+      ],
+      "full_description": "Using externally controlled strings in a command line may allow a malicious user to change the meaning of the command.",
+      "help": "# Uncontrolled command line\nCode that passes user input directly to `exec`, `eval`, or some other library routine that executes a command, allows the user to execute malicious code.\n\n\n## Recommendation\nIf possible, use hard-coded string literals to specify the command to run or the library to load. Instead of passing the user input directly to the process or library function, examine the user input and then choose among hard-coded string literals.\n\nIf the applicable libraries or commands cannot be determined at compile time, then add code to verify that the user input string is safe before using it.\n\n\n## Example\nThe following example shows two functions. The first is unsafe as it takes a shell script that can be changed by a user, and passes it straight to `subprocess.call()` without examining it first. The second is safe as it selects the command from a predefined allowlist.\n\n\n```python\n\nurlpatterns = [\n    # Route to command_execution\n    url(r'^command-ex1$', command_execution_unsafe, name='command-execution-unsafe'),\n    url(r'^command-ex2$', command_execution_safe, name='command-execution-safe')\n]\n\nCOMMANDS = {\n    \"list\" :\"ls\",\n    \"stat\" : \"stat\"\n}\n\ndef command_execution_unsafe(request):\n    if request.method == 'POST':\n        action = request.POST.get('action', '')\n        #BAD -- No sanitizing of input\n        subprocess.call([\"application\", action])\n\ndef command_execution_safe(request):\n    if request.method == 'POST':\n        action = request.POST.get('action', '')\n        #GOOD -- Use an allowlist\n        subprocess.call([\"application\", COMMANDS[action]])\n\n```\n\n## References\n* OWASP: [Command Injection](https://community.owasp.org/attacks/Command_Injection).\n* Common Weakness Enumeration: [CWE-78](https://cwe.mitre.org/data/definitions/78.html).\n* Common Weakness Enumeration: [CWE-88](https://cwe.mitre.org/data/definitions/88.html).\n",
+      "security_severity_level": "critical"
+    },
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.6"
+    },
+    "most_recent_instance": {
+      "ref": "refs/heads/main",
+      "analysis_key": ".github/workflows/cadena-suministro.yml:codeql",
+      "environment": "{}",
+      "category": "/language:python",
+      "state": "fixed",
+      "commit_sha": "86d56327f3e148415edd705ed13d8270f2b9a005",
+      "message": {
+        "text": "This command line depends on a user-provided value."
+      },
+      "location": {
+        "path": "app/reporte_auditoria.py",
+        "start_line": 51,
+        "end_line": 51,
+        "start_column": 15,
+        "end_column": 22
+      },
+      "classifications": []
+    },
+    "instances_url": "https://api.github.com/repos/AlexNavarroDLT/reportaudit-lab/code-scanning/alerts/2/instances",
+    "dismissal_approved_by": null,
+    "assignees": [],
+    "linked_pull_requests": [],
+    "linked_issues": []
+  },
+  {
+    "number": 1,
+    "created_at": "2026-12-05T18:24:35Z",
+    "updated_at": "2026-12-09T22:55:32Z",
+    "url": "https://api.github.com/repos/AlexNavarroDLT/reportaudit-lab/code-scanning/alerts/1",
+    "html_url": "https://github.com/AlexNavarroDLT/reportaudit-lab/security/code-scanning/1",
+    "state": "fixed",
+    "fixed_at": "2026-12-09T22:55:32Z",
+    "dismissed_by": null,
+    "dismissed_at": null,
+    "dismissed_reason": null,
+    "dismissed_comment": null,
+    "rule": {
+      "id": "py/clear-text-logging-sensitive-data",
+      "severity": "error",
+      "description": "Clear-text logging of sensitive information",
+      "name": "py/clear-text-logging-sensitive-data",
+      "tags": [
+        "external/cwe/cwe-312",
+        "external/cwe/cwe-359",
+        "external/cwe/cwe-532",
+        "security"
+      ],
+      "full_description": "Logging sensitive information without encryption or hashing can expose it to an attacker.",
+      "help": "# Clear-text logging of sensitive information\nIf sensitive data is written to a log entry it could be exposed to an attacker who gains access to the logs.\n\nPotential attackers can obtain sensitive user data when the log output is displayed. Additionally that data may expose system information such as full path names, system information, and sometimes usernames and passwords.\n\n\n## Recommendation\nSensitive data should not be logged.\n\n\n## Example\nIn the example the entire process environment is logged using \\`print\\`. Regular users of the production deployed application should not have access to this much information about the environment configuration.\n\n\n```python\n# BAD: Logging cleartext sensitive data\nimport os\nprint(f\"[INFO] Environment: {os.environ}\")\n```\nIn the second example the data that is logged is not sensitive.\n\n\n```python\nnot_sensitive_data = {'a': 1, 'b': 2}\n# GOOD: it is fine to log data that is not sensitive\nprint(f\"[INFO] Some object contains: {not_sensitive_data}\")\n```\n\n## References\n* OWASP: [Insertion of Sensitive Information into Log File](https://owasp.org/Top10/A09_2021-Security_Logging_and_Monitoring_Failures/).\n* Common Weakness Enumeration: [CWE-312](https://cwe.mitre.org/data/definitions/312.html).\n* Common Weakness Enumeration: [CWE-359](https://cwe.mitre.org/data/definitions/359.html).\n* Common Weakness Enumeration: [CWE-532](https://cwe.mitre.org/data/definitions/532.html).\n",
+      "security_severity_level": "high"
+    },
+    "tool": {
+      "name": "CodeQL",
+      "guid": null,
+      "version": "2.27.6"
+    },
+    "most_recent_instance": {
+      "ref": "refs/heads/main",
+      "analysis_key": ".github/workflows/cadena-suministro.yml:codeql",
+      "environment": "{}",
+      "category": "/language:python",
+      "state": "fixed",
+      "commit_sha": "86d56327f3e148415edd705ed13d8270f2b9a005",
+      "message": {
+        "text": "This expression logs sensitive data (password) as clear text."
+      },
+      "location": {
+        "path": "app/reporte_auditoria.py",
+        "start_line": 62,
+        "end_line": 62,
+        "start_column": 11,
+        "end_column": 81
+      },
+      "classifications": []
+    },
+    "instances_url": "https://api.github.com/repos/AlexNavarroDLT/reportaudit-lab/code-scanning/alerts/1/instances",
+    "dismissal_approved_by": null,
+    "assignees": [],
+    "linked_pull_requests": [],
+    "linked_issues": []
+  }
+]
